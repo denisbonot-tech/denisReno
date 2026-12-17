@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>SARL DENIS BONOT | Rénovation Tous Corps d'État - Paris 7e</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome pour les icônes métiers et UI -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        paris: {
+                            950: '#090d16',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                            brass: '#c5a059',
+                            brassLight: '#e2c488',
+                            steel: '#94a3b8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Barres de défilement discrètes pour navigation tactile mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Transitions fluides */
+        .tab-panel {
+            animation: fadeIn 0.28s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Effet verre architectural */
+        .glass-header {
+            background: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Impression propre pour devis */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; color: black; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased pb-24 md:pb-12 selection:bg-paris-brass selection:text-white">
+
+    <!-- NOTIFICATION TOAST (Remplace alert()) -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- =====================================================================
+         1. EN-TÊTE & IDENTITÉ ENTREPRISE (SARL DENIS BONOT)
+         ===================================================================== -->
+    <header class="glass-header text-white sticky top-0 z-40 border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+                
+                <!-- Identité & Adresse -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-paris-brass to-amber-700 flex items-center justify-center shadow-inner shrink-0 border border-amber-300/30">
+                            <span class="font-display font-extrabold text-lg text-paris-950 tracking-tighter">DB</span>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h1 class="font-display font-bold text-lg sm:text-xl tracking-tight text-white">SARL DENIS BONOT</h1>
+                                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                    <i class="fa-solid fa-shield-halved text-[10px]"></i> Décennale MAAF
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-300 flex items-center gap-1.5 mt-0.5">
+                                <i class="fa-solid fa-location-dot text-paris-brass"></i>
+                                34 Rue Chevert, 75007 PARIS • <span class="text-slate-400">Paris & Île-de-France</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bouton appel rapide mobile -->
+                    <a href="tel:0673825405" class="md:hidden w-10 h-10 rounded-xl bg-paris-brass text-paris-950 flex items-center justify-center shadow-md active:scale-95 transition" aria-label="Appeler le mobile">
+                        <i class="fa-solid fa-phone"></i>
+                    </a>
+                </div>
+
+                <!-- Coordonnées directes Desktop & Tablette -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs">
+                    <a href="tel:0673825405" class="flex items-center gap-2 bg-paris-brass hover:bg-paris-brassLight text-paris-950 font-semibold px-3.5 py-2 rounded-xl transition shadow-sm">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <span>06 73 82 54 05</span>
+                    </a>
+                    <a href="tel:0147276637" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2 rounded-xl transition">
+                        <i class="fa-solid fa-phone text-paris-brass"></i>
+                        <span>01 47 27 66 37</span>
+                    </a>
+                    <a href="mailto:dbonot@aol.com" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2 rounded-xl transition">
+                        <i class="fa-solid fa-envelope text-paris-brass"></i>
+                        <span>dbonot@aol.com</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Barre de navigation principale par onglets -->
+            <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar border-t border-slate-800/80 pt-2 pb-2.5" aria-label="Navigation principale">
+                <button onclick="switchMainSection('galerie')" id="nav-galerie" class="main-nav-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-white text-paris-950 shadow-sm">
+                    <i class="fa-solid fa-camera-retro text-paris-brass"></i>
+                    <span>Chantiers & Savoir-Faire</span>
+                    <span id="gallery-count-badge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-900 text-white">12</span>
+                </button>
+                <button onclick="switchMainSection('devis')" id="nav-devis" class="main-nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-file-invoice-dollar text-paris-brass"></i>
+                    <span>Devis Détaillés par Pièce</span>
+                </button>
+                <button onclick="switchMainSection('projet')" id="nav-projet" class="main-nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-wand-magic-sparkles text-paris-brass"></i>
+                    <span>Votre Projet & Rénov IA</span>
+                </button>
+                <button onclick="switchMainSection('infos')" id="nav-infos" class="main-nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-building-shield text-paris-brass"></i>
+                    <span>Garanties & Contact</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- BANDEAU HERO COMPACT ARCHITECTURAL -->
+    <section class="bg-paris-900 text-white border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-paris-brass mb-2">
+                        <span>Rénovation Complète d'Appartements Parisiens</span>
+                        <span>•</span>
+                        <span>Tous Corps d'État</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white leading-snug">
+                        Un interlocuteur unique de la démolition aux finitions haut de gamme.
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
+                        Explorez nos réalisations par corps de métier, consultez et personnalisez nos bordereaux de prix réels HT, et transmettez vos plans directement vers notre passerelle <strong class="text-white">Rénov IA</strong>.
+                    </p>
+                </div>
+                
+                <!-- Indicateurs clés -->
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-4 shrink-0">
+                    <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-3.5 text-center">
+                        <div class="text-xl sm:text-2xl font-display font-bold text-paris-brass">9</div>
+                        <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Corps d'état maîtrisés</div>
+                    </div>
+                    <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-3.5 text-center">
+                        <div class="text-xl sm:text-2xl font-display font-bold text-white">10%</div>
+                        <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">TVA Rénovation</div>
+                    </div>
+                    <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-3.5 text-center">
+                        <div class="text-xl sm:text-2xl font-display font-bold text-emerald-400">MAAF</div>
+                        <div class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Décennale active</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+
+        <!-- =====================================================================
+             SECTION 1 : GALERIE CHANTIERS & CORPS DE MÉTIERS (AJOUTER / ENLEVER)
+             ===================================================================== -->
+        <section id="section-galerie" class="tab-panel space-y-6">
+            
+            <!-- Barre d'actions Galerie -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Portfolio Chantiers & Corps de Métiers</h3>
+                    <p class="text-xs sm:text-sm text-slate-500">Filtrez par pièce ou par spécialité. Ajoutez vos propres photos de chantier ou masquez des exemples.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="openAddPhotoModal()" class="inline-flex items-center gap-2 bg-paris-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-sm active:scale-95">
+                        <i class="fa-solid fa-plus text-paris-brass"></i>
+                        <span>Ajouter une photo chantier</span>
+                    </button>
+                    <button onclick="resetGallery()" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium px-3 py-2.5 rounded-xl transition" title="Restaurer les 12 chantiers de démonstration">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span class="hidden sm:inline">Réinitialiser</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtres Pièces & Corps de Métiers -->
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 space-y-3.5">
+                <!-- Filtre par Pièce -->
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2">Filtrer par pièce :</span>
+                    <div id="filter-rooms" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <!-- Injecté par JS -->
+                    </div>
+                </div>
+                <!-- Filtre par Corps de métier -->
+                <div class="pt-2 border-t border-slate-100">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2">Filtrer par corps de métier :</span>
+                    <div id="filter-trades" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <!-- Injecté par JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille de visuels chantiers -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Cartes générées dynamiquement -->
+            </div>
+
+            <!-- État vide si aucun résultat -->
+            <div id="gallery-empty" class="hidden bg-white rounded-2xl p-10 text-center border border-slate-200">
+                <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
+                    <i class="fa-regular fa-images"></i>
+                </div>
+                <h4 class="font-display font-bold text-slate-800">Aucun visuel pour cette sélection</h4>
+                <p class="text-sm text-slate-500 mt-1">Modifiez vos filtres ou ajoutez une nouvelle photo de chantier.</p>
+                <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-paris-900 text-white text-sm font-medium rounded-xl">Afficher tout</button>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 2 : DEVIS DÉTAILLÉS PAR ONGLETS INTERACTIFS (TARIFS RÉELS HT)
+             ===================================================================== -->
+        <section id="section-devis" class="tab-panel hidden space-y-6">
+            
+            <!-- En-tête Devis & Réglages TVA -->
+            <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold mb-2">
+                            <i class="fa-solid fa-ruler-combined"></i>
+                            <span>Base de référence : Rénovation complète appartement 39,9 m² — Paris</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Bordereau de Prix Détaillé & Simulateur par Lot</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                            Cochez/décochez les prestations, ajustez les quantités ou prix unitaires, ajoutez ou supprimez des lignes : le chiffrage se recalcule instantanément.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <!-- Sélecteur TVA -->
+                        <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+                            <button onclick="setVatRate(10)" id="vat-10-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-paris-900 text-white shadow-sm transition">TVA 10% (Rénov)</button>
+                            <button onclick="setVatRate(20)" id="vat-20-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">TVA 20%</button>
+                        </div>
+                        <button onclick="resetQuotes()" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Tarifs par défaut</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Onglets des Pièces / Lots -->
+                <div id="quote-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-5 pt-4 border-t border-slate-100">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+
+            <!-- Tableau interactif de l'onglet actif -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="p-4 sm:p-5 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h4 id="active-quote-title" class="font-display font-bold text-base sm:text-lg text-white">Lot sélectionné</h4>
+                        <p id="active-quote-subtitle" class="text-xs text-slate-300 mt-0.5">Détail des fournitures et main-d'œuvre</p>
+                    </div>
+                    <button onclick="openAddQuoteLineModal()" class="inline-flex items-center justify-center gap-2 bg-paris-brass hover:bg-paris-brassLight text-paris-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition shadow-sm shrink-0">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Ajouter une ligne de prestation</span>
+                    </button>
+                </div>
+
+                <!-- Liste responsive des lignes du devis -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                <th class="py-3 px-4 w-10 text-center">Incl.</th>
+                                <th class="py-3 px-3">Désignation & Matériaux</th>
+                                <th class="py-3 px-3 w-24 text-center">Qté</th>
+                                <th class="py-3 px-3 w-20 text-center">Unité</th>
+                                <th class="py-3 px-3 w-28 text-right">P.U. HT</th>
+                                <th class="py-3 px-4 w-32 text-right">Total HT</th>
+                                <th class="py-3 px-3 w-12 text-center">Suppr.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="quote-lines-body" class="divide-y divide-slate-100 text-sm">
+                            <!-- Lignes générées par JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Sous-total du lot actif + Récapitulatif Global Appartement -->
+                <div class="bg-slate-50 p-4 sm:p-6 border-t border-slate-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                        <!-- Récap Lot Actif -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Sous-total de cet onglet</div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-600">Total Lot HT :</span>
+                                <span id="tab-total-ht" class="font-bold text-slate-900">0,00 €</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-slate-600">TVA (<span class="vat-label">10</span>%) :</span>
+                                <span id="tab-total-vat" class="font-medium text-slate-700">0,00 €</span>
+                            </div>
+                            <div class="flex justify-between text-base pt-2 border-t border-slate-100">
+                                <span class="font-bold text-slate-900">Total Lot TTC :</span>
+                                <span id="tab-total-ttc" class="font-display font-extrabold text-paris-900">0,00 €</span>
+                            </div>
+                        </div>
+
+                        <!-- Récap Global Tous Lots Confondus -->
+                        <div class="bg-paris-900 text-white p-5 rounded-xl shadow-md space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-paris-brass">Estimation Globale Tous Lots</span>
+                                <span class="text-[11px] bg-slate-800 px-2 py-0.5 rounded text-slate-300">Durée est. ~9 semaines</span>
+                            </div>
+                            <div class="flex justify-between text-sm text-slate-300">
+                                <span>Total Général HT :</span>
+                                <span id="global-total-ht" class="font-semibold text-white">59 545,00 €</span>
+                            </div>
+                            <div class="flex justify-between text-sm text-slate-300">
+                                <span>TVA (<span class="vat-label">10</span>%) :</span>
+                                <span id="global-total-vat" class="font-medium text-slate-200">5 954,50 €</span>
+                            </div>
+                            <div class="flex justify-between items-baseline pt-2 border-t border-slate-700">
+                                <span class="font-bold text-base">Total Général TTC :</span>
+                                <span id="global-total-ttc" class="font-display font-extrabold text-xl sm:text-2xl text-paris-brass">65 499,50 €</span>
+                            </div>
+                            <div class="pt-2 flex flex-wrap gap-2">
+                                <button onclick="transferQuoteToClientProject()" class="w-full sm:w-auto flex-1 bg-paris-brass hover:bg-paris-brassLight text-paris-950 font-bold text-xs py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                                    <span>Joindre ce chiffrage à ma demande Rénov IA</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 3 : DEMANDE CLIENT & PASSERELLE RÉNOV IA
+             ===================================================================== -->
+        <section id="section-projet" class="tab-panel hidden space-y-6">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Formulaire Client (7 colonnes) -->
+                <div class="lg:col-span-7 bg-white p-5 sm:p-7 rounded-2xl shadow-sm border border-slate-200/80 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold mb-2">
+                            <i class="fa-solid fa-microchip"></i>
+                            <span>Passerelle Connectée — Rénov IA 3D & Chiffrage</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-slate-900">Déposez votre projet de rénovation</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                            Renseignez vos coordonnées, joignez vos photos existantes et plans cotés depuis votre smartphone. Votre dossier est structuré automatiquement pour étude par M. Denis Bonot et import dans <strong>Rénov IA</strong>.
+                        </p>
+                    </div>
+
+                    <form id="client-project-form" onsubmit="handleProjectSubmit(event)" class="space-y-5">
+                        
+                        <!-- Coordonnées -->
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">1. Vos Coordonnées</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nom *</label>
+                                    <input type="text" id="cli-nom" required placeholder="Ex: Martin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-paris-900 focus:border-paris-900 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Prénom *</label>
+                                    <input type="text" id="cli-prenom" required placeholder="Ex: Claire" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-paris-900 focus:border-paris-900 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Téléphone mobile *</label>
+                                    <input type="tel" id="cli-tel" required placeholder="06 00 00 00 00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-paris-900 focus:border-paris-900 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Email *</label>
+                                    <input type="email" id="cli-email" required placeholder="claire.martin@email.fr" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-paris-900 focus:border-paris-900 outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Détails du bien -->
+                        <div class="pt-2 border-t border-slate-100">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">2. Caractéristiques du Chantier</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Adresse du chantier (Paris / IDF) *</label>
+                                    <input type="text" id="cli-adresse" required placeholder="Ex: 18 Rue Cler, 75007 Paris (3e étage asc.)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-paris-900 focus:border-paris-900 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Surface (m²) *</label>
+                                    <input type="number" id="cli-surface" required min="2" max="1000" step="0.1" placeholder="Ex: 42" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-paris-900 focus:border-paris-900 outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-3.5">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Budget estimatif envisagé</label>
+                                    <select id="cli-budget" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-paris-900 outline-none">
+                                        <option value="Moins de 15 000 €">Moins de 15 000 € (Rénovation ciblée)</option>
+                                        <option value="15 000 € - 35 000 €">15 000 € - 35 000 € (Pièces d'eau / Rafraîchissement)</option>
+                                        <option value="35 000 € - 65 000 €" selected>35 000 € - 65 000 € (Appartement complet ~40m²)</option>
+                                        <option value="65 000 € - 100 000 €">65 000 € - 100 000 € (Rénovation lourde 50-80m²)</option>
+                                        <option value="Plus de 100 000 €">Plus de 100 000 € (Grand appartement / Maison)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Délai souhaité de démarrage</label>
+                                    <select id="cli-delai" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-paris-900 outline-none">
+                                        <option value="Dès que possible (sous 1 mois)">Dès que possible (sous 1 mois)</option>
+                                        <option value="Dans 1 à 3 mois" selected>Dans 1 à 3 mois (Signature compromis / acte)</option>
+                                        <option value="Dans 3 à 6 mois">Dans 3 à 6 mois</option>
+                                        <option value="Simple estimation avant achat">Simple estimation avant offre d'achat</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pièces concernées -->
+                        <div class="pt-2 border-t border-slate-100">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">3. Pièces & Lots concernés</h4>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="client-rooms-checkboxes">
+                                <!-- Injecté par JS -->
+                            </div>
+                        </div>
+
+                        <!-- Descriptif libre -->
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Indications & descriptif des travaux souhaités</label>
+                            <textarea id="cli-description" rows="3" placeholder="Ex: Dépose cloison entre cuisine et séjour, création douche à l'italienne 90x170, mise aux normes tableau électrique, ponçage et vitrification parquet chêne..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-paris-900 outline-none"></textarea>
+                        </div>
+
+                        <!-- Zone Upload Photos & Plans -->
+                        <div class="pt-2 border-t border-slate-100 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">4. Photos existantes & Plans cotés</h4>
+                                <span id="uploaded-files-count" class="text-xs font-semibold text-paris-900 bg-slate-100 px-2.5 py-0.5 rounded-full">0 fichier</span>
+                            </div>
+
+                            <label for="project-files-input" class="flex flex-col items-center justify-center w-full p-5 border-2 border-dashed border-slate-300 hover:border-paris-brass rounded-2xl bg-slate-50 hover:bg-amber-50/30 cursor-pointer transition text-center">
+                                <div class="w-11 h-11 rounded-full bg-paris-900 text-paris-brass flex items-center justify-center mb-2 shadow-sm">
+                                    <i class="fa-solid fa-cloud-arrow-up text-lg"></i>
+                                </div>
+                                <span class="text-sm font-semibold text-slate-800">Prendre une photo ou sélectionner des plans</span>
+                                <span class="text-xs text-slate-500 mt-0.5">Formats acceptés : JPG, PNG, WEBP, PDF (plusieurs fichiers possibles)</span>
+                                <input id="project-files-input" type="file" multiple accept="image/*,.pdf" class="hidden" onchange="handleProjectFilesUpload(event)">
+                            </label>
+
+                            <!-- Miniatures des fichiers uploadés -->
+                            <div id="project-files-preview" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                <!-- Généré dynamiquement -->
+                            </div>
+                        </div>
+
+                        <!-- Bouton d'envoi & génération Rénov IA -->
+                        <div class="pt-3 flex flex-col sm:flex-row gap-3">
+                            <button type="submit" class="flex-1 bg-paris-900 hover:bg-slate-800 text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2.5 active:scale-98">
+                                <i class="fa-solid fa-wand-magic-sparkles text-paris-brass"></i>
+                                <span>Générer le Dossier & Paquet Rénov IA</span>
+                            </button>
+                            <a href="mailto:dbonot@aol.com?subject=Demande%20de%20devis%20rénovation" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm py-3.5 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane text-paris-brass"></i>
+                                <span>Email direct</span>
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Panneau Passerelle Rénov IA (5 colonnes) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-paris-950 text-white p-5 sm:p-6 rounded-2xl shadow-lg border border-slate-800 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center">
+                                    <i class="fa-solid fa-cubes"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-display font-bold text-base text-white">Bridge Rénov IA (JSON)</h4>
+                                    <p class="text-[11px] text-slate-400">Synchronisation vers votre module IA</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Prêt</span>
+                        </div>
+
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Dès que le client valide son formulaire (ou dès que vous cliquez sur <em>"Générer le Dossier"</em>), l'application compile toutes ses coordonnées, ses pièces, le chiffrage simulé et la liste de ses plans/photos dans un bloc structuré compatible avec votre application <strong>Rénov IA</strong>.
+                        </p>
+
+                        <!-- Aperçu JSON en temps réel -->
+                        <div class="relative">
+                            <pre id="renov-ia-json-output" class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 text-[11px] font-mono text-emerald-300 overflow-x-auto max-h-72 leading-relaxed">{
+  "source": "SARL_DENIS_BONOT_WEBAPP",
+  "version": "1.0",
+  "entreprise": {
+    "nom": "SARL DENIS BONOT",
+    "siret": "79439108600012",
+    "contact": "dbonot@aol.com"
+  },
+  "statut": "En attente de saisie client..."
+}</pre>
+                        </div>
+
+                        <!-- Actions Export Rénov IA -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                            <button onclick="copyRenovIaJson()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Copier pour Rénov IA</span>
+                            </button>
+                            <button onclick="downloadRenovIaJson()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs py-3 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-download text-paris-brass"></i>
+                                <span>Télécharger .JSON</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Encart Réassurance Client -->
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+                        <h5 class="font-display font-bold text-sm text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                            <span>Engagement SARL Denis Bonot</span>
+                        </h5>
+                        <ul class="text-xs text-slate-600 space-y-2">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-paris-brass mt-0.5"></i>
+                                <span><strong>Visite technique gratuite</strong> sur place à Paris & Île-de-France sous 48h à 72h.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-paris-brass mt-0.5"></i>
+                                <span><strong>Devis détaillé gratuit</strong> valable 3 mois, poste par poste, sans surprise.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-paris-brass mt-0.5"></i>
+                                <span><strong>Protection soignée des parties communes</strong> (hall, ascenseur, escalier) pendant toute la durée du chantier.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 4 : MENTIONS LÉGALES, ASSURANCE & COORDONNÉES COMPLÈTES
+             ===================================================================== -->
+        <section id="section-infos" class="tab-panel hidden space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Fiche Entreprise Officielle -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <div class="w-12 h-12 rounded-xl bg-paris-900 text-paris-brass flex items-center justify-center font-display font-bold text-xl">DB</div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-slate-900">SARL DENIS BONOT</h3>
+                            <p class="text-xs text-slate-500">Entreprise Générale de Rénovation — Tous Corps d'État</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-paris-brass mt-1 w-4"></i>
+                            <div>
+                                <div class="font-semibold text-slate-800">Siège Social</div>
+                                <div class="text-slate-600">34 Rue Chevert, 75007 PARIS</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-phone text-paris-brass mt-1 w-4"></i>
+                            <div>
+                                <div class="font-semibold text-slate-800">Téléphones Directs</div>
+                                <div class="text-slate-600">Mobile : <a href="tel:0673825405" class="text-paris-900 font-semibold underline">06 73 82 54 05</a></div>
+                                <div class="text-slate-600">Bureau : <a href="tel:0147276637" class="text-paris-900 font-semibold underline">01 47 27 66 37</a></div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-envelope text-paris-brass mt-1 w-4"></i>
+                            <div>
+                                <div class="font-semibold text-slate-800">Courriel</div>
+                                <div class="text-slate-600"><a href="mailto:dbonot@aol.com" class="text-paris-900 font-semibold underline">dbonot@aol.com</a></div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-shield-halved text-emerald-600 mt-1 w-4"></i>
+                            <div>
+                                <div class="font-semibold text-slate-800">Assurance Décennale & Responsabilité Civile</div>
+                                <div class="text-slate-600">Souscrite auprès de <strong>MAAF Assurances</strong> (Niort) — Valable en France métropolitaine.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informations Juridiques & Conditions -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4">
+                    <h3 class="font-display font-bold text-lg text-slate-900 border-b border-slate-100 pb-4">Informations Légales & Conditions</h3>
+                    
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <span class="text-slate-400 block">Forme & Capital</span>
+                            <span class="font-bold text-slate-800">SARL au capital de 2 000 €</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <span class="text-slate-400 block">N° SIREN</span>
+                            <span class="font-bold text-slate-800">794 391 086</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <span class="text-slate-400 block">N° SIRET</span>
+                            <span class="font-bold text-slate-800">794 391 086 00012</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <span class="text-slate-400 block">N° TVA Intracommunautaire</span>
+                            <span class="font-bold text-slate-800">FR58 794391086</span>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-600 space-y-2 pt-2">
+                        <p><strong>Conditions de règlement habituelles :</strong> 30% d'acompte à la commande, situations intermédiaires selon avancement, solde à la livraison du chantier.</p>
+                        <p><strong>Validité des devis :</strong> Devis gratuit, valable 3 mois. Taux de TVA réduit à 10% applicable aux logements achevés depuis plus de 2 ans selon réglementation en vigueur.</p>
+                        <p><strong>Réserve de propriété :</strong> Loi du 12/05/1980 — Le vendeur conserve la propriété des marchandises jusqu'au paiement complet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         BARRE DE NAVIGATION FIXE BAS DE PAGE SUR SMARTPHONE (ERGONOMIE APP)
+         ===================================================================== -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-paris-950/95 backdrop-blur-md border-t border-slate-800 px-2 py-1.5 flex justify-around items-center shadow-2xl">
+        <button onclick="switchMainSection('galerie')" id="mob-galerie" class="mob-nav-btn flex flex-col items-center py-1.5 px-3 rounded-xl text-paris-brass">
+            <i class="fa-solid fa-camera-retro text-base"></i>
+            <span class="text-[10px] font-semibold mt-1">Chantiers</span>
+        </button>
+        <button onclick="switchMainSection('devis')" id="mob-devis" class="mob-nav-btn flex flex-col items-center py-1.5 px-3 rounded-xl text-slate-400">
+            <i class="fa-solid fa-file-invoice-dollar text-base"></i>
+            <span class="text-[10px] font-semibold mt-1">Devis HT</span>
+        </button>
+        <button onclick="switchMainSection('projet')" id="mob-projet" class="mob-nav-btn flex flex-col items-center py-1.5 px-3 rounded-xl text-slate-400">
+            <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
+            <span class="text-[10px] font-semibold mt-1">Rénov IA</span>
+        </button>
+        <button onclick="switchMainSection('infos')" id="mob-infos" class="mob-nav-btn flex flex-col items-center py-1.5 px-3 rounded-xl text-slate-400">
+            <i class="fa-solid fa-address-card text-base"></i>
+            <span class="text-[10px] font-semibold mt-1">Contact</span>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         MODALE 1 : AJOUTER UNE PHOTO DE CHANTIER À LA GALERIE
+         ===================================================================== -->
+    <div id="modal-add-photo" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-display font-bold text-lg text-slate-900">Ajouter une photo de chantier</h3>
+                <button onclick="closeAddPhotoModal()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitNewPhoto(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Titre de la réalisation *</label>
+                    <input type="text" id="new-photo-title" required placeholder="Ex: Rénovation complète salle d'eau Paris 7e" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-paris-900">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Pièce *</label>
+                        <select id="new-photo-room" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white outline-none">
+                            <option value="Cuisine">Cuisine</option>
+                            <option value="Salle de bains">Salle de bains</option>
+                            <option value="Séjour">Séjour</option>
+                            <option value="Chambre">Chambre</option>
+                            <option value="Toilettes">Toilettes</option>
+                            <option value="Entrée / Couloir">Entrée / Couloir</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Corps de métier *</label>
+                        <select id="new-photo-trade" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white outline-none">
+                            <option value="Démolition">Démolition</option>
+                            <option value="Cloisonnement BA13">Cloisonnement BA13</option>
+                            <option value="Électricité C15-100">Électricité C15-100</option>
+                            <option value="Plomberie">Plomberie</option>
+                            <option value="Sanitaire">Sanitaire</option>
+                            <option value="Peinture">Peinture</option>
+                            <option value="Menuiserie">Menuiserie</option>
+                            <option value="Parquet">Parquet</option>
+                            <option value="Cuisine">Cuisine</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Descriptif technique court</label>
+                    <input type="text" id="new-photo-desc" placeholder="Ex: Doublage hydro, receveur 90x170, carrelage grand format" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-paris-900">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Sélectionner une photo (Appareil / Galerie)</label>
+                    <input type="file" id="new-photo-file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-paris-900 file:text-white hover:file:bg-slate-800">
+                    <p class="text-[11px] text-slate-400 mt-1">Si aucun fichier n'est choisi, un aperçu architectural personnalisé sera généré.</p>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeAddPhotoModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200">Annuler</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold text-paris-950 bg-paris-brass hover:bg-paris-brassLight">Ajouter à la galerie</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODALE 2 : AJOUTER UNE LIGNE DE PRESTATION AU DEVIS ACTIF
+         ===================================================================== -->
+    <div id="modal-add-quote-line" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-display font-bold text-lg text-slate-900">Ajouter une prestation au lot</h3>
+                <button onclick="closeAddQuoteLineModal()" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitNewQuoteLine(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Désignation des travaux *</label>
+                    <input type="text" id="new-line-label" required placeholder="Ex: Pose verrière atelier acier noir sur mesure" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-paris-900">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Détail matériaux / fournitures</label>
+                    <input type="text" id="new-line-mat" placeholder="Ex: Profilés acier thermolaqué, vitrage feuilleté 33.2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-paris-900">
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Quantité *</label>
+                        <input type="number" id="new-line-qty" required min="0.1" step="0.1" value="1" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Unité *</label>
+                        <select id="new-line-unit" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white outline-none">
+                            <option value="Forfait">Forfait</option>
+                            <option value="m²">m²</option>
+                            <option value="ml">ml</option>
+                            <option value="U">Unité</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Prix Unitaire HT (€) *</label>
+                        <input type="number" id="new-line-price" required min="0" step="1" placeholder="850" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm outline-none">
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeAddQuoteLineModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200">Annuler</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold text-paris-950 bg-paris-brass hover:bg-paris-brassLight">Ajouter au devis</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LOGIQUE JAVASCRIPT COMPLÈTE
+         ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. DONNÉES DE RÉFÉRENCE : 12 CHANTIERS ILLUSTRÉS (SVG ARCHITECTURAUX)
+        // ---------------------------------------------------------------------
+        const ROOMS = ['Toutes les pièces', 'Cuisine', 'Salle de bains', 'Séjour', 'Chambre', 'Toilettes', 'Entrée / Couloir'];
+        const TRADES = ['Tous les métiers', 'Démolition', 'Cloisonnement BA13', 'Électricité C15-100', 'Plomberie', 'Sanitaire', 'Peinture', 'Menuiserie', 'Parquet', 'Cuisine'];
+
+        // Générateur de visuels vectoriels haute définition représentant chaque corps d'état et pièce
+        function createArchitecturalSvg(type, accentColor, bgTop, bgBottom) {
+            const svgTemplates = {
+                'demolition': `
+                    <svg viewBox="0 0 600 380" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgTop}"/><stop offset="100%" stop-color="${bgBottom}"/></linearGradient></defs>
+                        <rect width="600" height="380" fill="url(#g1)"/>
+                        <path d="M0 300 L600 300 L600 380 L0 380 Z" fill="#1e293b"/>
+                        <rect x="60" y="50" width="180" height="250" fill="#334155" stroke="#475569" stroke-width="2"/>
+                        <path d="M240 50 L290 95 L265 150 L305 210 L275 300 L240 300 Z" fill="#475569"/>
+                        <line x1="320" y1="40" x2="320" y2="300" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 6"/>
+                        <polygon points="360,300 410,255 465,275 510,245 550,300" fill="#64748b"/>
+                        <circle cx="435" cy="270" r="14" fill="${accentColor}"/>
+                        <rect x="85" y="85" width="70" height="90" fill="#0f172a" opacity="0.5"/>
+                        <text x="30" y="348" fill="#cbd5e1" font-family="sans-serif" font-size="13" font-weight="bold">PHASE CURAGE &amp; DÉPOSE CLOISON • ÉVACUATION GRAVATS</text>
+                    </svg>`,
+                'cloisonnement': `
+                    <svg viewBox="0 0 600 380" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="380" fill="${bgTop}"/>
+                        <rect x="0" y="310" width="600" height="70" fill="#0f172a"/>
+                        <!-- Rails et montants métalliques M48 -->
+                        <rect x="70" y="40" width="460" height="12" fill="#94a3b8"/>
+                        <rect x="70" y="298" width="460" height="12" fill="#94a3b8"/>
+                        <rect x="90" y="52" width="12" height="246" fill="#cbd5e1"/>
+                        <rect x="190" y="52" width="12" height="246" fill="#cbd5e1"/>
+                        <rect x="290" y="52" width="12" height="246" fill="#cbd5e1"/>
+                        <rect x="390" y="52" width="12" height="246" fill="#cbd5e1"/>
+                        <rect x="490" y="52" width="12" height="246" fill="#cbd5e1"/>
+                        <!-- Plaque BA13 Hydro verte -->
+                        <rect x="296" y="52" width="210" height="246" fill="#10b981" fill-opacity="0.28" stroke="#34d399" stroke-width="2"/>
+                        <line x1="400" y1="52" x2="400" y2="298" stroke="#34d399" stroke-width="1.5" stroke-dasharray="5 5"/>
+                        <text x="30" y="348" fill="#e2e8f0" font-family="sans-serif" font-size="13" font-weight="bold">OSSATURE MÉTALLIQUE &amp; DOUBLAGE BA13 HYDROFUGE</text>
+                    </svg>`,
+                'electricite': `
+                    <svg viewBox="0 0 600 380" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="380" fill="#0f172a"/>
+                        <!-- Tableau électrique Schneider 2 rangées -->
+                        <rect x="170" y="45" width="260" height="240" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>
+                        <rect x="190" y="70" width="220" height="75" rx="6" fill="#e2e8f0"/>
+                        <rect x="190" y="165" width="220" height="75" rx="6" fill="#e2e8f0"/>
+                        <!-- Disjoncteurs modulaires -->
+                        <g fill="#1e293b">
+                            <rect x="200" y="80" width="28" height="55" rx="2"/><rect x="234" y="80" width="16" height="55" rx="2"/>
+                            <rect x="255" y="80" width="16" height="55" rx="2"/><rect x="276" y="80" width="16" height="55" rx="2"/>
+                            <rect x="297" y="80" width="16" height="55" rx="2"/><rect x="318" y="80" width="16" height="55" rx="2"/>
+                            <rect x="200" y="175" width="28" height="55" rx="2"/><rect x="234" y="175" width="16" height="55" rx="2"/>
+                            <rect x="255" y="175" width="16" height="55" rx="2"/><rect x="276" y="175" width="16" height="55" rx="2"/>
+                        </g>
+                        <rect x="200" y="102" width="28" height="8" fill="#10b981"/>
+                        <rect x="200" y="197" width="28" height="8" fill="#10b981"/>
+                        <!-- Gaines ICTA -->
+                        <path d="M220 45 L220 15 M260 45 L260 15 M300 45 L300 15 M340 45 L340 15" stroke="${accentColor}" stroke-width="6"/>
+                        <text x="30" y="348" fill="#e2e8f0" font-family="sans-serif" font-size="13" font-weight="bold">TABLEAU SCHNEIDER 2 RANGÉES • DIFFÉRENTIELS 30mA NF C15-100</text>
+                    </svg>`,
+                'plomberie': `
+                    <svg viewBox="0 0 600 380" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="380" fill="#1e293b"/>
+                        <!-- Réseau cuivre & PVC encastré -->
+                        <path d="M90 310 L90 130 L280 130 L280 190" fill="none" stroke="#d97706" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M120 310 L120 160 L330 160 L330 190" fill="none" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Évacuation PVC 40/100 -->
+                        <path d="M220 260 L490 285 L490 340" fill="none" stroke="#94a3b8" stroke-width="22" stroke-linecap="round"/>
+                        <circle cx="280" cy="190" r="10" fill="#ef4444"/>
+                        <circle cx="330" cy="190" r="10" fill="#3b82f6"/>
+                        <rect x="410" y="90" width="110" height="170" rx="8" fill="#0ea5e9" fill-opacity="0.2" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="30" y="348" fill="#e2e8f0" font-family="sans-serif" font-size="13" font-weight="bold">ENCASTREMENT CUIVRE EC/EF &amp; ÉVACUATION PVC D.40/100</text>
+                    </svg>`,
+                'sanitaire': `
+                    <svg viewBox="0 0 600 380" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="380" fill="#f1f5f9"/>
+                        <!-- Carrelage grand format -->
+                        <g stroke="#cbd5e1" stroke-width="1.5">
+                            <line x1="0" y1="95" x2="600" y2="95"/><line x1="0" y1="190" x2="600" y2="190"/><line x1="0" y1="285" x2="600" y2="285"/>
+                            <line x1="150" y1="0" x2="150" y2="380"/><line x1="300" y1="0" x2="300" y2="380"/><line x1="450" y1="0" x2="450" y2="380"/>
+                        </g>
+                        <!-- Paroi douche & receveur 90x170 -->
+                        <rect x="60" y="30" width="230" height="275" fill="#bae6fd" fill-opacity="0.35" stroke="#0f172a" stroke-width="4"/>
+                        <rect x="60" y="295" width="240" height="16" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+                        <!-- Meuble vasque & miroir -->
+                        <circle cx="430" cy="115" r="52" fill="#e0f2fe" stroke="${accentColor}" stroke-width="4"/>
+                        <rect x="355" y="195" width="150" height="65" rx="6" fill="#0f172a"/>
+                        <rect x="375" y="183" width="110" height="12" rx="3" fill="#ffffff"/>
+                        <rect x="0" y="325" width="600" height="55" fill="#0f172a"/>
+                        <text x="30" y="357" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">RECEVEUR 90x170 • PAROI VERRE • CARRELAGE GRAND FORMAT</text>
+                    </svg>`,
+                'cuisine': `
+                    <svg viewBox="0 0 600 380" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="380" fill="#f8fafc"/>
+                        <!-- Meubles hauts -->
+                        <rect x="50" y="35" width="500" height="90" rx="4" fill="#1e293b"/>
+                        <line x1="175" y1="35" x2="175" y2="125" stroke="#475569" stroke-width="2"/>
+                        <line x1="300" y1="35" x2="300" y2="125" stroke="#475569" stroke-width="2"/>
+                        <line x1="425" y1="35" x2="425" y2="125" stroke="#475569" stroke-width="2"/>
+                        <!-- Crédence & finition laiton -->
+                        <rect x="50" y="125" width="500" height="75" fill="#fef3c7"/>
+                        <line x1="50" y1="125" x2="550" y2="125" stroke="${accentColor}" stroke-width="4"/>
+                        <!-- Plan de travail & meubles bas -->
+                        <rect x="45" y="200" width="510" height="12" rx="2" fill="#0f172a"/>
+                        <rect x="50" y="212" width="500" height="110" fill="#334155"/>
+                        <line x1="175" y1="212" x2="175" y2="322" stroke="#64748b" stroke-width="2"/>
+                        <line x1="300" y1="212" x2="300" y2="322" stroke="#64748b" stroke-width="2"/>
+                        <line x1="425" y1="212" x2="425" y2="322" stroke="#64748b" stroke-width="2"/>
+                        <rect x="0" y="325" width="600" height="55" fill="#0f172a"/>
+                        <text x="30" y="357" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">CUISINE EN L SUR MESURE • CRÉDENCE &amp; FINITIONS LAITON</text>
+                    </svg>`,
+                'parquet': `
+                    <svg viewBox="0 0 600 380" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="380" fill="#92400e"/>
+                        <!-- Lames de parquet chêne massif vitrifié -->
+                        <g stroke="#78350f" stroke-width="2">
+                            <rect x="0" y="0" width="600" height="55" fill="#b45309"/>
+                            <rect x="0" y="55" width="600" height="55" fill="#d97706"/>
+                            <rect x="0" y="110" width="600" height="55" fill="#b45309"/>
+                            <rect x="0" y="165" width="600" height="55" fill="#c26311"/>
+                            <rect x="0" y="220" width="600" height="55" fill="#d97706"/>
+                            <rect x="0" y="275" width="600" height="55" fill="#b45309"/>
+                            <line x1="180" y1="0" x2="180" y2="55"/><line x1="420" y1="55" x2="420" y2="110"/>
+                            <line x1="260" y1="110" x2="260" y2="165"/><line x1="120" y1="165" x2="120" y2="220"/>
+                            <line x1="390" y1="220" x2="390" y2="275"/><line x1="210" y1="275" x2="210" y2="330"/>
+                        </g>
+                        <!-- Reflet satiné vitrificateur -->
+                        <polygon points="120,0 320,0 180,330 0,330" fill="#ffffff" opacity="0.14"/>
+                        <rect x="0" y="325" width="600" height="55" fill="#0f172a"/>
+                        <text x="30" y="357" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">PONÇAGE PARQUET 4 GRAINS (24/40/80/120) &amp; 2 COUCHES VITRIFICATEUR</text>
+                    </svg>`,
+                'peinture': `
+                    <svg viewBox="0 0 600 380" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="380" fill="#f8fafc"/>
+                        <!-- Moulures haussmanniennes & peinture velours -->
+                        <rect x="55" y="35" width="220" height="250" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+                        <rect x="70" y="50" width="190" height="220" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+                        <rect x="325" y="35" width="220" height="250" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>
+                        <rect x="340" y="50" width="190" height="220" fill="none" stroke="#ffffff" stroke-width="2"/>
+                        <rect x="0" y="325" width="600" height="55" fill="#0f172a"/>
+                        <text x="30" y="357" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">ENDUITS 2 GROS / 2 FINS • TOILE DE VERRE • FINITION MAT &amp; VELOURS</text>
+                    </svg>`,
+                'menuiserie': `
+                    <svg viewBox="0 0 600 380" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="380" fill="#e2e8f0"/>
+                        <!-- Fenêtre & Banquette sur mesure -->
+                        <rect x="140" y="25" width="320" height="190" fill="#bae6fd" stroke="#ffffff" stroke-width="10"/>
+                        <line x1="300" y1="25" x2="300" y2="215" stroke="#ffffff" stroke-width="8"/>
+                        <!-- Banquette coffre menuisée -->
+                        <rect x="90" y="215" width="420" height="105" rx="6" fill="#1e293b"/>
+                        <rect x="100" y="203" width="400" height="16" rx="6" fill="${accentColor}"/>
+                        <line x1="230" y1="215" x2="230" y2="320" stroke="#475569" stroke-width="2"/>
+                        <line x1="370" y1="215" x2="370" y2="320" stroke="#475569" stroke-width="2"/>
+                        <rect x="0" y="325" width="600" height="55" fill="#0f172a"/>
+                        <text x="30" y="357" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="bold">BANQUETTE FENÊTRE SUR MESURE &amp; AMÉNAGEMENT DRESSING PAX</text>
+                    </svg>`
+            };
+            return svgTemplates[type] || svgTemplates['peinture'];
+        }
+
+        const DEFAULT_GALLERY = [
+            {
+                id: 'ch-1',
+                title: 'Ouverture cuisine / séjour & curage complet',
+                room: 'Séjour',
+                trade: 'Démolition',
+                desc: 'Démolition cloison séparative, dépose moquette, conduites gaz et évacuation en déchetterie.',
+                location: 'Paris 19e — Simon Bolivar',
+                svgType: 'demolition',
+                customImage: null
+            },
+            {
+                id: 'ch-2',
+                title: 'Doublage BA13 hydrofuge & coffrage Geberit',
+                room: 'Salle de bains',
+                trade: 'Cloisonnement BA13',
+                desc: 'Alignement des murs de douche devant colonnes techniques (5m²) et coffrage bâti-support 110cm.',
+                location: 'Paris 7e — Rue Chevert',
+                svgType: 'cloisonnement',
+                customImage: null
+            },
+            {
+                id: 'ch-3',
+                title: 'Faux plafond entrée & couloir avec spots intégrés',
+                room: 'Entrée / Couloir',
+                trade: 'Cloisonnement BA13',
+                desc: 'Création faux plafond BA13 sur ossature métallique (5m², ép. 5cm) avec passage gaines électriques.',
+                location: 'Paris 15e — La Motte-Picquet',
+                svgType: 'cloisonnement',
+                customImage: null
+            },
+            {
+                id: 'ch-4',
+                title: 'Tableau électrique Schneider & appareillage Bticino',
+                room: 'Entrée / Couloir',
+                trade: 'Électricité C15-100',
+                desc: 'Mise aux normes complète NF C15-100 : tableau 2 rangées, différentiels 30mA, 38 points encastrés.',
+                location: 'Paris 19e — Appartement 40m²',
+                svgType: 'electricite',
+                customImage: null
+            },
+            {
+                id: 'ch-5',
+                title: 'Encastrement réseaux cuivre EC/EF & PVC',
+                room: 'Salle de bains',
+                trade: 'Plomberie',
+                desc: 'Création alimentations douche, vasque, lave-linge et évacuations PVC Ø30/40/100 encastrées.',
+                location: 'Paris 7e — Invalides',
+                svgType: 'plomberie',
+                customImage: null
+            },
+            {
+                id: 'ch-6',
+                title: 'Douche à l’italienne 90x170 & carrelage grand format',
+                room: 'Salle de bains',
+                trade: 'Sanitaire',
+                desc: 'Ragréage, pose receveur extra-plat 90x170, paroi verre, colonne douche et meuble vasque.',
+                location: 'Paris 16e — Passy',
+                svgType: 'sanitaire',
+                customImage: null
+            },
+            {
+                id: 'ch-7',
+                title: 'WC suspendu bâti Geberit & habillage hydrofuge',
+                room: 'Toilettes',
+                trade: 'Sanitaire',
+                desc: 'Installation bâti-support Geberit, cuvette suspendue, abattant frein de chute et plaque poussoir.',
+                location: 'Paris 6e — Saint-Germain',
+                svgType: 'sanitaire',
+                customImage: null
+            },
+            {
+                id: 'ch-8',
+                title: 'Cuisine équipée en L & crédence finition laiton',
+                room: 'Cuisine',
+                trade: 'Cuisine',
+                desc: 'Pose 4 meubles hauts, 5 meubles bas, plan de travail, évier, plaque induction et crédence laiton.',
+                location: 'Paris 19e — Simon Bolivar',
+                svgType: 'cuisine',
+                customImage: null
+            },
+            {
+                id: 'ch-9',
+                title: 'Ponçage parquet 4 grains & vitrification polyuréthane',
+                room: 'Séjour',
+                trade: 'Parquet',
+                desc: 'Rénovation complète 35m² : ponçage grains 24/40/80/120 et application 2 couches vitrificateur.',
+                location: 'Paris 7e — Champ-de-Mars',
+                svgType: 'parquet',
+                customImage: null
+            },
+            {
+                id: 'ch-10',
+                title: 'Reprise fissures toile de verre & peinture velours',
+                room: 'Séjour',
+                trade: 'Peinture',
+                desc: 'Enduits 2 gros + 2 fins sur 150m² murs et 45m² plafonds, finition mat plafonds et velours murs.',
+                location: 'Paris 8e — Miromesnil',
+                svgType: 'peinture',
+                customImage: null
+            },
+            {
+                id: 'ch-11',
+                title: 'Banquette fenêtre sur mesure & dressing Pax intégré',
+                room: 'Chambre',
+                trade: 'Menuiserie',
+                desc: 'Création banquette menuisée sous allège de fenêtre et montage dressing Pax avec ajustements.',
+                location: 'Paris 19e — Appartement 40m²',
+                svgType: 'menuiserie',
+                customImage: null
+            },
+            {
+                id: 'ch-12',
+                title: 'Fenêtre PVC double vitrage oscillo-battante',
+                room: 'Salle de bains',
+                trade: 'Menuiserie',
+                desc: 'Remplacement menuiserie extérieure H165 x L107 double vitrage thermique et acoustique.',
+                location: 'Paris 7e — Rue Chevert',
+                svgType: 'menuiserie',
+                customImage: null
+            }
+        ];
+
+        // ---------------------------------------------------------------------
+        // 2. DONNÉES DEVIS DÉTAILLÉS PAR ONGLETS (TARIFS RÉELS DU DEVIS 39,9m²)
+        // ---------------------------------------------------------------------
+        const DEFAULT_QUOTES = {
+            'cuisine': {
+                tabLabel: 'Cuisine (15 100 € HT)',
+                title: 'Lot Cuisine — Démolition, Plomberie & Agencement en L',
+                subtitle: 'Basé sur le devis de référence 39,9 m² (dépose complète, réseaux EC/EF, pose meubles & crédence)',
+                items: [
+                    { id: 'c1', active: true, label: 'Dépose éléments hauts et bas + plomberie + carrelages murs/sol + boiseries', mat: 'Sacs à gravats, évacuation déchetterie', qty: 1, unit: 'Forfait', price: 1250 },
+                    { id: 'c2', active: true, label: 'Création arrivées EC/EF évier & lave-vaisselle + vidanges PVC', mat: 'Cuivre, raccords, colliers, PVC D.40', qty: 1, unit: 'Forfait', price: 2300 },
+                    { id: 'c3', active: true, label: 'Pose carrelage sol cuisine & crédence + joints + finition laiton', mat: 'Ragréage, colle, joints, profilés laiton', qty: 1, unit: 'Forfait', price: 1250 },
+                    { id: 'c4', active: true, label: 'Livraison, assemblage, fixation et ajustement ensemble cuisine en L', mat: '4 meubles hauts, 5 bas, plan mélaminé, évier, robinet, plaque', qty: 1, unit: 'Forfait', price: 5800 },
+                    { id: 'c5', active: true, label: 'Raccordement électroménager (four, plaque induction, hotte, LV)', mat: 'Liaisons dédiées & mise en service', qty: 1, unit: 'Forfait', price: 2200 },
+                    { id: 'c6', active: true, label: 'Montage colonnes Pax et étagères arrondies prolongement couloir', mat: 'Quincaillerie & ajustements sur mesure', qty: 1, unit: 'Forfait', price: 1800 }
+                ]
+            },
+            'sdb': {
+                tabLabel: 'Salle de bains & WC (13 790 € HT)',
+                title: 'Lot Salle de bains & WC — Dépose, BA13 Hydro, Plomberie & Sanitaire',
+                subtitle: 'Rénovation complète pièce d’eau : douche 90x170, bâti Geberit, fenêtre PVC & carrelage 8m²/7,5m²',
+                items: [
+                    { id: 's1', active: true, label: 'Dépose complète vasque, WC, baignoire, bidet, carrelages sol/murs & plomberie', mat: 'Évacuation gravats en déchetterie', qty: 1, unit: 'Forfait', price: 1500 },
+                    { id: 's2', active: true, label: 'Doublage BA13 hydrofuge pour alignement murs douche devant conduites', mat: 'Montants, rails, plaques BA13 hydro (5m²)', qty: 5, unit: 'm²', price: 310 },
+                    { id: 's3', active: true, label: 'Prolongement coffrage bâti WC Geberit sur 110 cm environ', mat: 'Ossature métallique & BA13 hydro', qty: 1, unit: 'Forfait', price: 450 },
+                    { id: 's4', active: true, label: 'Remplacement fenêtre PVC blanc double vitrage oscillo-battante (H165xL107)', mat: 'Fourniture menuiserie + pose + étanchéité', qty: 1, unit: 'U', price: 950 },
+                    { id: 's5', active: true, label: 'Encastrement arrivées EC/EF lavabo, douche, WC, lave-linge + vidanges PVC', mat: 'Robinets d’arrêt, cuivre, PVC 30/40/100', qty: 1, unit: 'Forfait', price: 3400 },
+                    { id: 's6', active: true, label: 'Fourniture & pose receveur douche 90x170 + bâti WC Geberit habillé', mat: 'Receveur extra-plat, bonde, bâti Geberit', qty: 1, unit: 'Forfait', price: 1380 },
+                    { id: 's7', active: true, label: 'Ragréage + pose carrelage murs douche (8m²) et sols (7,5m²)', mat: 'Ragréage, colle, joints (hors maj. grand/petit format)', qty: 15.5, unit: 'm²', price: 232.26 },
+                    { id: 's8', active: true, label: 'Pose colonne/paroi douche, cuvette WC, meuble vasque, miroir & sèche-serviette', mat: 'Cuvette abattant poussoir & raccordements', qty: 1, unit: 'Forfait', price: 1360 }
+                ]
+            },
+            'sejour': {
+                tabLabel: 'Séjour & Entrée (7 330 € HT)',
+                title: 'Lot Séjour, Entrée & Couloir — Démolition, Faux Plafond & Parquet 35m²',
+                subtitle: 'Protection parties communes, ouverture espace de vie et rénovation complète parquet massif',
+                items: [
+                    { id: 'j1', active: true, label: 'Protection des sols parties communes (jusqu’à ascenseur) & entretien escalier/RDC', mat: 'Films de protection lourds & nettoyage', qty: 1, unit: 'Forfait', price: 150 },
+                    { id: 'j2', active: true, label: 'Séjour : dépose moquette, armoires murales & démolition cloison avec cuisine', mat: 'Mise en sacs & évacuation déchetterie', qty: 1, unit: 'Forfait', price: 1500 },
+                    { id: 'j3', active: true, label: 'Dépose du compteur et des conduites Gaz + dépose anciennes liaisons filaires', mat: 'Mise en sécurité & évacuation', qty: 1, unit: 'Forfait', price: 750 },
+                    { id: 'j4', active: true, label: 'Entrée / Couloir : création d’un faux plafond BA13 épaisseur 5 cm', mat: 'Rails, suspentes, plaques BA13 (5m²)', qty: 5, unit: 'm²', price: 270 },
+                    { id: 'j5', active: true, label: 'Ponçage du parquet en 4 grains (24 / 40 / 80 / 120) — Entrée/Séjour/Chambre', mat: 'Location ponceuse, abrasifs & sacs', qty: 35, unit: 'm²', price: 80 },
+                    { id: 'j6', active: true, label: 'Application de 2 couches de vitrificateur polyuréthane haute résistance', mat: '10 litres vitrificateur professionnel', qty: 35, unit: 'm²', price: 22.29 }
+                ]
+            },
+            'chambre': {
+                tabLabel: 'Chambre (7 050 € HT)',
+                title: 'Lot Chambre — Menuiserie sur Mesure & Aménagement Dressing',
+                subtitle: 'Optimisation des volumes parisiens : banquette sous fenêtre et rangements toute hauteur',
+                items: [
+                    { id: 'ch1', active: true, label: 'Réalisation d’une banquette fenêtre sur mesure avec rangements intégrés', mat: 'Structure médium/bois, ajustements & finitions', qty: 1, unit: 'Forfait', price: 3800 },
+                    { id: 'ch2', active: true, label: 'Montage structure dressing Pax & ajustement filants murs/plafond', mat: 'Caissons, tringles, étagères & fixation murale', qty: 1, unit: 'Forfait', price: 950 },
+                    { id: 'ch3', active: true, label: 'Pose des portes de dressing, charnières amorties & poignées', mat: 'Portes, quincaillerie & réglages', qty: 1, unit: 'Forfait', price: 2300 }
+                ]
+            },
+            'elec_peinture': {
+                tabLabel: 'Électricité & Peinture (21 950 € HT)',
+                title: 'Lots Généraux — Électricité NF C15-100 & Peinture Complète (45m² plafonds / 150m² murs)',
+                subtitle: 'Installation électrique complète Schneider/Bticino et préparation enduits 4 passes + peintures Gori',
+                items: [
+                    { id: 'ep1', active: true, label: 'Remplacement disjoncteur général 43A/500mA & déplacement tableau électrique', mat: 'Goulottes, liaisons principales 3G6', qty: 1, unit: 'Forfait', price: 1250 },
+                    { id: 'ep2', active: true, label: 'Fourniture & câblage tableau 2 rangées protégé par différentiels 30mA (15 lignes)', mat: 'Tableau & disjoncteurs modulaires Schneider 10/16/20/32A', qty: 1, unit: 'Forfait', price: 2850 },
+                    { id: 'ep3', active: true, label: 'Création complète encastrée & plinthes MDF : 35 à 40 points (prises, éclairages, RJ45)', mat: 'Gaines, câbles 3G1.5/3G2.5, appareillage Bticino Magic', qty: 38, unit: 'U', price: 178.95 },
+                    { id: 'ep4', active: true, label: 'Préparation complète murs (150m²) & plafonds (45m²) : enduits 2 gros + 2 fins + toile de verre', mat: 'Impression, enduits gros/fins, toile de verre fissures, ponçage', qty: 195, unit: 'm²', price: 34.87 },
+                    { id: 'ep5', active: true, label: 'Application peintures de finition mat plafonds, velours murs & laque boiseries', mat: 'Peintures professionnelles Gori mat & velours', qty: 195, unit: 'm²', price: 21.79 }
+                ]
+            }
+        };
+
+        // ---------------------------------------------------------------------
+        // 3. ÉTAT GLOBAL DE L'APPLICATION
+        // ---------------------------------------------------------------------
+        let galleryData = [];
+        let quotesData = {};
+        let selectedRoomFilter = 'Toutes les pièces';
+        let selectedTradeFilter = 'Tous les métiers';
+        let activeQuoteTab = 'cuisine';
+        let vatRate = 10;
+        let uploadedClientFiles = [];
+
+        // Initialisation au chargement
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStateFromStorage();
+            renderGalleryFilters();
+            renderGallery();
+            renderQuoteTabs();
+            renderActiveQuoteTable();
+            updateGlobalTotals();
+            renderClientRoomCheckboxes();
+            updateRenovIaPreview();
+        });
+
+        function loadStateFromStorage() {
+            try {
+                const savedGallery = localStorage.getItem('bonot_gallery_v1');
+                galleryData = savedGallery ? JSON.parse(savedGallery) : JSON.parse(JSON.stringify(DEFAULT_GALLERY));
+
+                const savedQuotes = localStorage.getItem('bonot_quotes_v1');
+                quotesData = savedQuotes ? JSON.parse(savedQuotes) : JSON.parse(JSON.stringify(DEFAULT_QUOTES));
+            } catch (e) {
+                galleryData = JSON.parse(JSON.stringify(DEFAULT_GALLERY));
+                quotesData = JSON.parse(JSON.stringify(DEFAULT_QUOTES));
+            }
+        }
+
+        function saveGalleryToStorage() {
+            try {
+                localStorage.setItem('bonot_gallery_v1', JSON.stringify(galleryData));
+            } catch (e) {
+                showToast("Mémoire locale pleine : la photo est affichée pour cette session.", "warning");
+            }
+        }
+
+        function saveQuotesToStorage() {
+            try {
+                localStorage.setItem('bonot_quotes_v1', JSON.stringify(quotesData));
+            } catch (e) {}
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. NAVIGATION ENTRE LES 4 SECTIONS PRINCIPALES
+        // ---------------------------------------------------------------------
+        function switchMainSection(sectionId) {
+            const sections = ['galerie', 'devis', 'projet', 'infos'];
+            sections.forEach(id => {
+                const el = document.getElementById(`section-${id}`);
+                const navBtn = document.getElementById(`nav-${id}`);
+                const mobBtn = document.getElementById(`mob-${id}`);
+
+                if (id === sectionId) {
+                    el.classList.remove('hidden');
+                    if (navBtn) {
+                        navBtn.classList.add('bg-white', 'text-paris-950', 'shadow-sm');
+                        navBtn.classList.remove('text-slate-300', 'hover:bg-slate-800');
+                    }
+                    if (mobBtn) {
+                        mobBtn.classList.add('text-paris-brass');
+                        mobBtn.classList.remove('text-slate-400');
+                    }
+                } else {
+                    el.classList.add('hidden');
+                    if (navBtn) {
+                        navBtn.classList.remove('bg-white', 'text-paris-950', 'shadow-sm');
+                        navBtn.classList.add('text-slate-300', 'hover:bg-slate-800');
+                    }
+                    if (mobBtn) {
+                        mobBtn.classList.remove('text-paris-brass');
+                        mobBtn.classList.add('text-slate-400');
+                    }
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. GESTION DE LA GALERIE CHANTIERS (FILTRES, AJOUTER, ENLEVER)
+        // ---------------------------------------------------------------------
+        function renderGalleryFilters() {
+            const roomsContainer = document.getElementById('filter-rooms');
+            roomsContainer.innerHTML = ROOMS.map(room => {
+                const active = selectedRoomFilter === room;
+                return `<button onclick="setRoomFilter('${room}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-paris-900 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${room}</button>`;
+            }).join('');
+
+            const tradesContainer = document.getElementById('filter-trades');
+            tradesContainer.innerHTML = TRADES.map(trade => {
+                const active = selectedTradeFilter === trade;
+                return `<button onclick="setTradeFilter('${trade}')" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition ${active ? 'bg-paris-brass text-paris-950 font-bold shadow-sm' : 'bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100'}">${trade}</button>`;
+            }).join('');
+        }
+
+        function setRoomFilter(room) {
+            selectedRoomFilter = room;
+            renderGalleryFilters();
+            renderGallery();
+        }
+
+        function setTradeFilter(trade) {
+            selectedTradeFilter = trade;
+            renderGalleryFilters();
+            renderGallery();
+        }
+
+        function resetFilters() {
+            selectedRoomFilter = 'Toutes les pièces';
+            selectedTradeFilter = 'Tous les métiers';
+            renderGalleryFilters();
+            renderGallery();
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            const emptyState = document.getElementById('gallery-empty');
+            const badge = document.getElementById('gallery-count-badge');
+            
+            badge.textContent = galleryData.length;
+
+            const filtered = galleryData.filter(item => {
+                const matchRoom = selectedRoomFilter === 'Toutes les pièces' || item.room === selectedRoomFilter;
+                const matchTrade = selectedTradeFilter === 'Tous les métiers' || item.trade === selectedTradeFilter;
+                return matchRoom && matchTrade;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                const visualContent = item.customImage
+                    ? `<img src="${item.customImage}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">`
+                    : `<div class="w-full h-full group-hover:scale-105 transition duration-500">${createArchitecturalSvg(item.svgType, '#c5a059', '#0f172a', '#1e293b')}</div>`;
+
+                return `
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-slate-200/90 transition flex flex-col justify-between">
+                    <div>
+                        <!-- Zone Visuelle -->
+                        <div class="relative h-48 bg-slate-900 overflow-hidden">
+                            ${visualContent}
+                            <!-- Badges Pièce & Corps de métier -->
+                            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-paris-950/90 text-white backdrop-blur-sm border border-white/10">
+                                    ${item.room}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-paris-brass text-paris-950 shadow-sm">
+                                    ${item.trade}
+                                </span>
+                            </div>
+                            <!-- Bouton Enlever le visuel -->
+                            <button onclick="removeGalleryItem('${item.id}')" title="Enlever ce visuel de la galerie" class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-red-600/90 hover:bg-red-600 text-white flex items-center justify-center shadow-md transition active:scale-90">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Texte descriptif -->
+                        <div class="p-4">
+                            <div class="text-[11px] font-medium text-slate-400 flex items-center gap-1 mb-1">
+                                <i class="fa-solid fa-location-dot text-paris-brass"></i>
+                                <span>${item.location || 'Paris & Île-de-France'}</span>
+                            </div>
+                            <h4 class="font-display font-bold text-base text-slate-900 leading-snug">${item.title}</h4>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- Pied de carte : lien direct vers le devis correspondant -->
+                    <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-slate-500">SARL Denis Bonot</span>
+                        <button onclick="goToRelatedQuote('${item.room}')" class="text-xs font-bold text-paris-900 hover:text-amber-700 flex items-center gap-1 transition">
+                            <span>Voir chiffrage type</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function removeGalleryItem(id) {
+            galleryData = galleryData.filter(item => item.id !== id);
+            saveGalleryToStorage();
+            renderGallery();
+            showToast("Visuel retiré de votre galerie.", "info");
+        }
+
+        function resetGallery() {
+            galleryData = JSON.parse(JSON.stringify(DEFAULT_GALLERY));
+            saveGalleryToStorage();
+            resetFilters();
+            showToast("Galerie restaurée avec les 12 chantiers de référence.", "success");
+        }
+
+        function openAddPhotoModal() {
+            document.getElementById('modal-add-photo').classList.remove('hidden');
+        }
+
+        function closeAddPhotoModal() {
+            document.getElementById('modal-add-photo').classList.add('hidden');
+        }
+
+        function submitNewPhoto(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-photo-title').value.trim();
+            const room = document.getElementById('new-photo-room').value;
+            const trade = document.getElementById('new-photo-trade').value;
+            const desc = document.getElementById('new-photo-desc').value.trim() || `Réalisation ${trade} (${room}) par SARL Denis Bonot.`;
+            const fileInput = document.getElementById('new-photo-file');
+
+            const mapTradeToSvg = {
+                'Démolition': 'demolition',
+                'Cloisonnement BA13': 'cloisonnement',
+                'Électricité C15-100': 'electricite',
+                'Plomberie': 'plomberie',
+                'Sanitaire': 'sanitaire',
+                'Peinture': 'peinture',
+                'Menuiserie': 'menuiserie',
+                'Parquet': 'parquet',
+                'Cuisine': 'cuisine'
+            };
+
+            const finalizeAdd = (imageDataUrl) => {
+                const newItem = {
+                    id: 'custom-' + Date.now(),
+                    title,
+                    room,
+                    trade,
+                    desc,
+                    location: 'Paris & Île-de-France',
+                    svgType: mapTradeToSvg[trade] || 'peinture',
+                    customImage: imageDataUrl
+                };
+                galleryData.unshift(newItem);
+                saveGalleryToStorage();
+                renderGallery();
+                closeAddPhotoModal();
+                e.target.reset();
+                showToast("Nouvelle photo chantier ajoutée avec succès !", "success");
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    finalizeAdd(evt.target.result);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                finalizeAdd(null);
+            }
+        }
+
+        function goToRelatedQuote(room) {
+            const roomToTab = {
+                'Cuisine': 'cuisine',
+                'Salle de bains': 'sdb',
+                'Toilettes': 'sdb',
+                'Séjour': 'sejour',
+                'Entrée / Couloir': 'sejour',
+                'Chambre': 'chambre'
+            };
+            activeQuoteTab = roomToTab[room] || 'elec_peinture';
+            switchMainSection('devis');
+            renderQuoteTabs();
+            renderActiveQuoteTable();
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. GESTION DES DEVIS DÉTAILLÉS PAR ONGLETS (AJOUTER / ENLEVER / MODIFIER)
+        // ---------------------------------------------------------------------
+        function formatEuro(val) {
+            return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(val);
+        }
+
+        function renderQuoteTabs() {
+            const container = document.getElementById('quote-tabs');
+            container.innerHTML = Object.keys(quotesData).map(key => {
+                const lot = quotesData[key];
+                const lotSum = lot.items.reduce((acc, item) => item.active ? acc + (item.qty * item.price) : acc, 0);
+                const isActive = activeQuoteTab === key;
+                const cleanName = lot.tabLabel.split('(')[0].trim();
+                return `
+                <button onclick="selectQuoteTab('${key}')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-2 ${isActive ? 'bg-paris-900 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                    <span>${cleanName}</span>
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${isActive ? 'bg-paris-brass text-paris-950' : 'bg-white text-slate-600'}">${formatEuro(lotSum)} HT</span>
+                </button>`;
+            }).join('');
+        }
+
+        function selectQuoteTab(key) {
+            activeQuoteTab = key;
+            renderQuoteTabs();
+            renderActiveQuoteTable();
+        }
+
+        function renderActiveQuoteTable() {
+            const lot = quotesData[activeQuoteTab];
+            document.getElementById('active-quote-title').textContent = lot.title;
+            document.getElementById('active-quote-subtitle').textContent = lot.subtitle;
+
+            const tbody = document.getElementById('quote-lines-body');
+            tbody.innerHTML = lot.items.map((item, idx) => {
+                const lineTotal = item.active ? (item.qty * item.price) : 0;
+                return `
+                <tr class="${item.active ? 'bg-white hover:bg-slate-50/80' : 'bg-slate-50/60 opacity-55'} transition">
+                    <td class="py-3.5 px-4 text-center">
+                        <input type="checkbox" ${item.active ? 'checked' : ''} onchange="toggleQuoteLine('${item.id}')" class="w-4 h-4 rounded border-slate-300 text-paris-900 focus:ring-paris-900 cursor-pointer">
+                    </td>
+                    <td class="py-3.5 px-3">
+                        <div class="font-semibold text-slate-900 text-xs sm:text-sm">${item.label}</div>
+                        ${item.mat ? `<div class="text-[11px] text-slate-500 mt-0.5"><span class="font-medium text-slate-600">Matériel :</span> ${item.mat}</div>` : ''}
+                    </td>
+                    <td class="py-3.5 px-3 text-center">
+                        <input type="number" min="0.1" step="0.1" value="${item.qty}" onchange="updateQuoteLineQty('${item.id}', this.value)" class="w-16 text-center px-1.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold focus:border-paris-900 outline-none">
+                    </td>
+                    <td class="py-3.5 px-3 text-center text-xs text-slate-500 font-medium">${item.unit}</td>
+                    <td class="py-3.5 px-3 text-right">
+                        <input type="number" min="0" step="1" value="${item.price}" onchange="updateQuoteLinePrice('${item.id}', this.value)" class="w-24 text-right px-2 py-1 rounded-lg border border-slate-200 text-xs font-semibold focus:border-paris-900 outline-none">
+                    </td>
+                    <td class="py-3.5 px-4 text-right font-bold text-slate-900 text-xs sm:text-sm whitespace-nowrap">
+                        ${formatEuro(lineTotal)}
+                    </td>
+                    <td class="py-3.5 px-3 text-center">
+                        <button onclick="deleteQuoteLine('${item.id}')" title="Supprimer cette ligne" class="w-7 h-7 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition flex items-center justify-center mx-auto">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            updateGlobalTotals();
+        }
+
+        function toggleQuoteLine(lineId) {
+            const lot = quotesData[activeQuoteTab];
+            const item = lot.items.find(i => i.id === lineId);
+            if (item) {
+                item.active = !item.active;
+                saveQuotesToStorage();
+                renderQuoteTabs();
+                renderActiveQuoteTable();
+            }
+        }
+
+        function updateQuoteLineQty(lineId, newQty) {
+            const val = parseFloat(newQty);
+            if (isNaN(val) || val < 0) return;
+            const item = quotesData[activeQuoteTab].items.find(i => i.id === lineId);
+            if (item) {
+                item.qty = val;
+                saveQuotesToStorage();
+                renderQuoteTabs();
+                renderActiveQuoteTable();
+            }
+        }
+
+        function updateQuoteLinePrice(lineId, newPrice) {
+            const val = parseFloat(newPrice);
+            if (isNaN(val) || val < 0) return;
+            const item = quotesData[activeQuoteTab].items.find(i => i.id === lineId);
+            if (item) {
+                item.price = val;
+                saveQuotesToStorage();
+                renderQuoteTabs();
+                renderActiveQuoteTable();
+            }
+        }
+
+        function deleteQuoteLine(lineId) {
+            const lot = quotesData[activeQuoteTab];
+            lot.items = lot.items.filter(i => i.id !== lineId);
+            saveQuotesToStorage();
+            renderQuoteTabs();
+            renderActiveQuoteTable();
+            showToast("Ligne supprimée du devis.", "info");
+        }
+
+        function setVatRate(rate) {
+            vatRate = rate;
+            const btn10 = document.getElementById('vat-10-btn');
+            const btn20 = document.getElementById('vat-20-btn');
+            if (rate === 10) {
+                btn10.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-paris-900 text-white shadow-sm transition";
+                btn20.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+            } else {
+                btn20.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-paris-900 text-white shadow-sm transition";
+                btn10.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+            }
+            document.querySelectorAll('.vat-label').forEach(el => el.textContent = rate);
+            updateGlobalTotals();
+        }
+
+        function updateGlobalTotals() {
+            const activeLot = quotesData[activeQuoteTab];
+            const tabHt = activeLot.items.reduce((sum, i) => i.active ? sum + (i.qty * i.price) : sum, 0);
+            const tabVat = tabHt * (vatRate / 100);
+            const tabTtc = tabHt + tabVat;
+
+            document.getElementById('tab-total-ht').textContent = formatEuro(tabHt);
+            document.getElementById('tab-total-vat').textContent = formatEuro(tabVat);
+            document.getElementById('tab-total-ttc').textContent = formatEuro(tabTtc);
+
+            let globalHt = 0;
+            Object.values(quotesData).forEach(lot => {
+                globalHt += lot.items.reduce((sum, i) => i.active ? sum + (i.qty * i.price) : sum, 0);
+            });
+            const globalVat = globalHt * (vatRate / 100);
+            const globalTtc = globalHt + globalVat;
+
+            document.getElementById('global-total-ht').textContent = formatEuro(globalHt);
+            document.getElementById('global-total-vat').textContent = formatEuro(globalVat);
+            document.getElementById('global-total-ttc').textContent = formatEuro(globalTtc);
+            
+            updateRenovIaPreview();
+        }
+
+        function openAddQuoteLineModal() {
+            document.getElementById('modal-add-quote-line').classList.remove('hidden');
+        }
+
+        function closeAddQuoteLineModal() {
+            document.getElementById('modal-add-quote-line').classList.add('hidden');
+        }
+
+        function submitNewQuoteLine(e) {
+            e.preventDefault();
+            const label = document.getElementById('new-line-label').value.trim();
+            const mat = document.getElementById('new-line-mat').value.trim();
+            const qty = parseFloat(document.getElementById('new-line-qty').value) || 1;
+            const unit = document.getElementById('new-line-unit').value;
+            const price = parseFloat(document.getElementById('new-line-price').value) || 0;
+
+            quotesData[activeQuoteTab].items.push({
+                id: 'line-' + Date.now(),
+                active: true,
+                label,
+                mat,
+                qty,
+                unit,
+                price
+            });
+
+            saveQuotesToStorage();
+            renderQuoteTabs();
+            renderActiveQuoteTable();
+            closeAddQuoteLineModal();
+            e.target.reset();
+            showToast("Nouvelle ligne ajoutée au devis.", "success");
+        }
+
+        function resetQuotes() {
+            quotesData = JSON.parse(JSON.stringify(DEFAULT_QUOTES));
+            saveQuotesToStorage();
+            renderQuoteTabs();
+            renderActiveQuoteTable();
+            showToast("Tous les tarifs ont été réinitialisés aux valeurs de référence.", "info");
+        }
+
+        function transferQuoteToClientProject() {
+            switchMainSection('projet');
+            updateRenovIaPreview();
+            showToast("Simulation de chiffrage liée au dossier Rénov IA !", "success");
+        }
+
+        // ---------------------------------------------------------------------
+        // 7. DEMANDE CLIENT & PASSERELLE RÉNOV IA
+        // ---------------------------------------------------------------------
+        function renderClientRoomCheckboxes() {
+            const targetRooms = ['Cuisine', 'Salle de bains', 'Séjour', 'Chambre', 'Toilettes', 'Entrée / Couloir', 'Électricité C15-100', 'Peinture & Parquet'];
+            const container = document.getElementById('client-rooms-checkboxes');
+            container.innerHTML = targetRooms.map(room => `
+                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer text-xs font-medium text-slate-700 transition">
+                    <input type="checkbox" name="cli-rooms" value="${room}" onchange="updateRenovIaPreview()" class="rounded text-paris-900 focus:ring-paris-900">
+                    <span class="truncate">${room}</span>
+                </label>
+            `).join('');
+        }
+
+        function handleProjectFilesUpload(event) {
+            const files = Array.from(event.target.files);
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    uploadedClientFiles.push({
+                        id: 'file-' + Date.now() + Math.random().toString(36).substr(2, 5),
+                        name: file.name,
+                        type: file.type || 'application/octet-stream',
+                        sizeKo: Math.round(file.size / 1024),
+                        preview: file.type.startsWith('image/') ? e.target.result : null
+                    });
+                    renderUploadedFilesPreview();
+                    updateRenovIaPreview();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removeUploadedClientFile(id) {
+            uploadedClientFiles = uploadedClientFiles.filter(f => f.id !== id);
+            renderUploadedFilesPreview();
+            updateRenovIaPreview();
+        }
+
+        function renderUploadedFilesPreview() {
+            document.getElementById('uploaded-files-count').textContent = `${uploadedClientFiles.length} fichier(s)`;
+            const container = document.getElementById('project-files-preview');
+            container.innerHTML = uploadedClientFiles.map(f => `
+                <div class="relative bg-slate-100 rounded-xl border border-slate-200 overflow-hidden p-2 flex flex-col items-center text-center">
+                    ${f.preview
+                        ? `<img src="${f.preview}" alt="${f.name}" class="w-full h-20 object-cover rounded-lg mb-1.5">`
+                        : `<div class="w-full h-20 rounded-lg bg-slate-200 flex items-center justify-center text-slate-500 mb-1.5"><i class="fa-solid fa-file-pdf text-2xl text-red-500"></i></div>`
+                    }
+                    <span class="text-[11px] font-semibold text-slate-700 truncate w-full">${f.name}</span>
+                    <span class="text-[10px] text-slate-400">${f.sizeKo} Ko</span>
+                    <button type="button" onclick="removeUploadedClientFile('${f.id}')" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center shadow">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function buildRenovIaPayload() {
+            const nom = document.getElementById('cli-nom')?.value.trim() || '';
+            const prenom = document.getElementById('cli-prenom')?.value.trim() || '';
+            const tel = document.getElementById('cli-tel')?.value.trim() || '';
+            const email = document.getElementById('cli-email')?.value.trim() || '';
+            const adresse = document.getElementById('cli-adresse')?.value.trim() || '';
+            const surface = parseFloat(document.getElementById('cli-surface')?.value) || 0;
+            const budget = document.getElementById('cli-budget')?.value || '';
+            const delai = document.getElementById('cli-delai')?.value || '';
+            const description = document.getElementById('cli-description')?.value.trim() || '';
+            
+            const selectedRooms = Array.from(document.querySelectorAll('input[name="cli-rooms"]:checked')).map(cb => cb.value);
+
+            let globalHt = 0;
+            Object.values(quotesData).forEach(lot => {
+                globalHt += lot.items.reduce((sum, i) => i.active ? sum + (i.qty * i.price) : sum, 0);
+            });
+
+            return {
+                bridge_protocol: "RENOV_IA_CONNECT_V1",
+                date_creation: new Date().toISOString(),
+                entreprise_executant: {
+                    raison_sociale: "SARL DENIS BONOT",
+                    adresse: "34 Rue Chevert, 75007 PARIS",
+                    telephone_mobile: "06 73 82 54 05",
+                    telephone_fixe: "01 47 27 66 37",
+                    email: "dbonot@aol.com",
+                    siret: "79439108600012",
+                    assurance_decennale: "MAAF Assurances"
+                },
+                client: {
+                    nom,
+                    prenom,
+                    telephone: tel,
+                    email
+                },
+                chantier: {
+                    adresse,
+                    surface_m2: surface,
+                    budget_estimatif: budget,
+                    delai_souhaite: delai,
+                    pieces_et_lots: selectedRooms,
+                    notes_projet: description
+                },
+                pieces_jointes: uploadedClientFiles.map(f => ({
+                    nom_fichier: f.name,
+                    type_mime: f.type,
+                    taille_ko: f.sizeKo,
+                    categorie: f.name.toLowerCase().includes('plan') ? 'PLAN_COTE' : 'PHOTO_EXISTANT'
+                })),
+                estimation_bordereau_bonot: {
+                    total_ht_eur: Math.round(globalHt * 100) / 100,
+                    taux_tva_pct: vatRate,
+                    total_ttc_eur: Math.round(globalHt * (1 + vatRate / 100) * 100) / 100
+                }
+            };
+        }
+
+        function updateRenovIaPreview() {
+            const payload = buildRenovIaPayload();
+            const outputEl = document.getElementById('renov-ia-json-output');
+            if (outputEl) {
+                outputEl.textContent = JSON.stringify(payload, null, 2);
+            }
+        }
+
+        // Écoute en direct des champs du formulaire pour actualiser le JSON Rénov IA
+        ['cli-nom', 'cli-prenom', 'cli-tel', 'cli-email', 'cli-adresse', 'cli-surface', 'cli-budget', 'cli-delai', 'cli-description'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', updateRenovIaPreview);
+        });
+
+        function handleProjectSubmit(e) {
+            e.preventDefault();
+            updateRenovIaPreview();
+            showToast("Dossier client généré et synchronisé avec le module Rénov IA !", "success");
+        }
+
+        function copyRenovIaJson() {
+            updateRenovIaPreview();
+            const text = document.getElementById('renov-ia-json-output').textContent;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                showToast("Paquet JSON copié ! Collez-le dans votre discussion Rénov IA.", "success");
+            } catch (err) {
+                showToast("Impossible de copier automatiquement, sélectionnez le texte JSON.", "warning");
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        function downloadRenovIaJson() {
+            updateRenovIaPreview();
+            const payload = buildRenovIaPayload();
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+            const downloadAnchor = document.createElement('a');
+            const clientSlug = (payload.client.nom || 'client').toLowerCase().replace(/[^a-z0-9]/g, '_');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `dossier_renov_ia_${clientSlug}_${Date.now()}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast("Fichier JSON Rénov IA téléchargé.", "success");
+        }
+
+        // ---------------------------------------------------------------------
+        // 8. SYSTÈME DE NOTIFICATIONS TOAST
+        // ---------------------------------------------------------------------
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-900 text-white border-emerald-700',
+                warning: 'bg-amber-900 text-white border-amber-700',
+                info: 'bg-paris-900 text-white border-slate-700'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                warning: 'fa-triangle-exclamation text-amber-400',
+                info: 'fa-circle-info text-paris-brass'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-xs font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${icons[type] || icons.info} text-sm"></i>
+                <span class="flex-1">${message}</span>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-6px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+    </script>
+</body>
+</html>
+
